@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Result - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+
+    <div class="result-hero">
+      <div class="result-emoji">
+        <%= result.percentage >= 80 ? '🏆' : result.percentage >= 60 ? '🎯' : result.percentage >= 40 ? '💪' : '📚' %>
+      </div>
+      <h1 class="result-title">
+        <%= result.percentage >= 80 ? 'Excellent!' : result.percentage >= 60 ? 'Good Job!' : result.percentage >= 40 ? 'Keep Going!' : 'Need Practice!' %>
+      </h1>
+      <p class="result-quiz-name"><%= result.quizId.title %></p>
+
+      <div class="result-stats">
+        <div class="result-stat">
+          <span class="rs-value"><%= result.score %>/<%= result.totalMarks %></span>
+          <span class="rs-label">Score</span>
+        </div>
+        <div class="result-stat big">
+          <span class="rs-value pct-big <%= result.percentage>=70?'good':result.percentage>=40?'avg':'poor' %>"><%= result.percentage %>%</span>
+          <span class="rs-label">Percentage</span>
+        </div>
+        <div class="result-stat">
+          <span class="rs-value"><%= Math.floor((result.timeTaken||0)/60) %>:<%= String((result.timeTaken||0)%60).padStart(2,'0') %></span>
+          <span class="rs-label">Time Taken</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <a href="/user/dashboard" class="btn btn-outline">Dashboard</a>
+        <a href="/quiz/<%= result.quizId._id %>/practice" class="btn btn-primary">Practice Again <i class="fas fa-redo"></i></a>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2 style="margin-bottom:20px">Answer Review</h2>
+      <% questions.forEach((q, i) => {
+        const ans = result.answers.find(a => a.questionId && a.questionId.toString() === q._id.toString());
+        const isCorrect = ans && ans.isCorrect;
+        const selected = ans ? ans.selectedAnswer : null;
+      %>
+        <div class="review-block <%= isCorrect ? 'review-correct' : 'review-wrong' %>">
+          <div class="review-header">
+            <span class="r-num">Q<%= i+1 %></span>
+            <span class="r-status"><%= isCorrect ? '✅ Correct' : '❌ Incorrect' %></span>
+          </div>
+          <p class="r-qtext"><%= q.questionText %></p>
+          <div class="review-options">
+            <% ['A','B','C','D'].forEach(opt => { %>
+              <div class="r-option <%= opt===q.correctAnswer?'r-correct':'' %> <%= selected===opt && !isCorrect?'r-selected':'' %>">
+                <span class="opt-key"><%= opt %></span>
+                <span><%= q.options[opt] %></span>
+                <% if (opt===q.correctAnswer) { %><span class="r-tag correct-tag">Correct</span><% } %>
+                <% if (selected===opt && !isCorrect) { %><span class="r-tag wrong-tag">Your Answer</span><% } %>
+              </div>
+            <% }) %>
+          </div>
+          <% if (q.explanation) { %>
+            <div class="explanation"><i class="fas fa-lightbulb"></i> <%= q.explanation %></div>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>

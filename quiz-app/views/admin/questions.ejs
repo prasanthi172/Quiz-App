@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Questions - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div>
+        <h1>Questions: <%= quiz.title %></h1>
+        <p><%= questions.length %> question(s) | <%= quiz.duration %> min | <%= quiz.difficulty %></p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <a href="/admin/quizzes" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Quizzes</a>
+        <a href="/admin/quizzes/<%= quiz._id %>/questions/add" class="btn btn-primary"><i class="fas fa-plus"></i> Add Question</a>
+      </div>
+    </div>
+    <%- include('../partials/flash') %>
+
+    <% if (questions.length === 0) { %>
+      <div class="empty-state"><i class="fas fa-question-circle"></i><p>No questions yet. Add your first question!</p></div>
+    <% } else { %>
+      <% questions.forEach((q, i) => { %>
+        <div class="question-card">
+          <div class="question-header">
+            <span class="q-number">Q<%= i+1 %></span>
+            <span class="q-marks"><%= q.marks %> mark(s)</span>
+            <div class="q-actions">
+              <a href="/admin/questions/<%= q._id %>/edit" class="btn btn-sm btn-outline"><i class="fas fa-edit"></i> Edit</a>
+              <form action="/admin/questions/<%= q._id %>?_method=DELETE" method="POST" style="display:inline" onsubmit="return confirm('Delete?')">
+                <button class="btn btn-sm btn-red"><i class="fas fa-trash"></i></button>
+              </form>
+            </div>
+          </div>
+          <p class="q-text"><%= q.questionText %></p>
+          <div class="options-grid">
+            <% ['A','B','C','D'].forEach(opt => { %>
+              <div class="option-item <%= q.correctAnswer === opt ? 'correct' : '' %>">
+                <span class="opt-label"><%= opt %></span>
+                <span><%= q.options[opt] %></span>
+                <% if (q.correctAnswer === opt) { %><i class="fas fa-check correct-icon"></i><% } %>
+              </div>
+            <% }) %>
+          </div>
+          <% if (q.explanation) { %>
+            <div class="explanation"><i class="fas fa-lightbulb"></i> <strong>Explanation:</strong> <%= q.explanation %></div>
+          <% } %>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</body>
+</html>

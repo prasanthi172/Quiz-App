@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Practice Mode - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div><h1>Practice Mode 🔁</h1><p>Revisit quizzes you've attempted before</p></div>
+    </div>
+    <%- include('../partials/flash') %>
+    <% if (quizzes.length === 0) { %>
+      <div class="empty-state-page">
+        <div class="empty-icon">📚</div>
+        <h2>No practiced quizzes yet</h2>
+        <p>Attempt some quizzes first, then come back to practice!</p>
+        <a href="/user/dashboard" class="btn btn-primary">Browse Quizzes</a>
+      </div>
+    <% } else { %>
+      <div class="practice-grid">
+        <% quizzes.forEach(q => { %>
+          <div class="practice-card">
+            <div class="practice-card-icon">📝</div>
+            <h3><%= q.title %></h3>
+            <div class="quiz-meta">
+              <span><i class="fas fa-tag"></i> <%= q.category %></span>
+              <span><i class="fas fa-clock"></i> <%= q.duration %> min</span>
+              <span class="badge badge-<%= q.difficulty==='Easy'?'green':q.difficulty==='Hard'?'red':'orange' %>"><%= q.difficulty %></span>
+            </div>
+            <p class="practice-desc"><%= q.description || 'Practice this quiz to strengthen your knowledge.' %></p>
+            <a href="/quiz/<%= q._id %>/practice" class="btn btn-primary btn-full">Start Practice <i class="fas fa-play"></i></a>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

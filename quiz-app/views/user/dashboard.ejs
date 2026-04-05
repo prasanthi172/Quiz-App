@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Dashboard - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div>
+        <h1>Welcome, <%= user.name %>! 👋</h1>
+        <p>Ready to challenge yourself today?</p>
+      </div>
+      <a href="/user/practice" class="btn btn-primary"><i class="fas fa-redo"></i> Practice Mode</a>
+    </div>
+    <%- include('../partials/flash') %>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-blue">
+        <div class="stat-icon"><i class="fas fa-list-alt"></i></div>
+        <div class="stat-info"><h3><%= quizzes.length %></h3><p>Available Quizzes</p></div>
+      </div>
+      <div class="stat-card stat-green">
+        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info"><h3><%= attemptCount %></h3><p>Quizzes Attempted</p></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="section-card">
+        <div class="section-card-header">
+          <h2>Available Quizzes</h2>
+        </div>
+        <% if (quizzes.length === 0) { %>
+          <div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No quizzes available yet.</p></div>
+        <% } else { %>
+          <div class="quiz-cards">
+            <% quizzes.forEach(q => { %>
+              <div class="quiz-item-card">
+                <div class="quiz-item-info">
+                  <h4><%= q.title %></h4>
+                  <div class="quiz-meta">
+                    <span><i class="fas fa-tag"></i> <%= q.category %></span>
+                    <span><i class="fas fa-clock"></i> <%= q.duration %> min</span>
+                    <span class="badge badge-<%= q.difficulty==='Easy'?'green':q.difficulty==='Hard'?'red':'orange' %>"><%= q.difficulty %></span>
+                  </div>
+                </div>
+                <a href="/quiz/<%= q._id %>/start" class="btn btn-primary btn-sm">Start <i class="fas fa-play"></i></a>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h2>Recent Attempts</h2>
+          <a href="/user/results" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        <% if (results.length === 0) { %>
+          <div class="empty-state"><i class="fas fa-history"></i><p>No attempts yet. Take a quiz!</p></div>
+        <% } else { %>
+          <% results.forEach(r => { %>
+            <div class="result-item">
+              <div>
+                <strong><%= r.quizId ? r.quizId.title : 'Quiz Deleted' %></strong>
+                <small class="text-muted"><%= new Date(r.attemptDate).toLocaleDateString() %></small>
+              </div>
+              <div class="result-score">
+                <span class="score-pct <%= r.percentage>=70?'good':r.percentage>=40?'avg':'poor' %>"><%= r.percentage %>%</span>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

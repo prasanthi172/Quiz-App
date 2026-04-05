@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Edit Quiz - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div><h1>Edit Quiz</h1><p>Update quiz details</p></div>
+      <a href="/admin/quizzes" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    <%- include('../partials/flash') %>
+    <div class="form-card">
+      <form action="/admin/quizzes/<%= quiz._id %>?_method=PUT" method="POST" class="quiz-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quiz Title *</label>
+            <input type="text" name="title" value="<%= quiz.title %>" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" name="category" value="<%= quiz.category %>">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" rows="3"><%= quiz.description %></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Duration (minutes) *</label>
+            <input type="number" name="duration" value="<%= quiz.duration %>" min="1" required>
+          </div>
+          <div class="form-group">
+            <label>Difficulty</label>
+            <select name="difficulty">
+              <option value="Easy" <%= quiz.difficulty==='Easy'?'selected':'' %>>Easy</option>
+              <option value="Medium" <%= quiz.difficulty==='Medium'?'selected':'' %>>Medium</option>
+              <option value="Hard" <%= quiz.difficulty==='Hard'?'selected':'' %>>Hard</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group checkbox-group">
+          <label><input type="checkbox" name="isActive" <%= quiz.isActive ? 'checked' : '' %>> Active (visible to users)</label>
+        </div>
+        <div class="form-actions">
+          <a href="/admin/quizzes" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-primary">Save Changes <i class="fas fa-check"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

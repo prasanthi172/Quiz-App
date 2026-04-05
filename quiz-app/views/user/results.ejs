@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>My Results - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div><h1>My Results</h1><p>All your quiz attempts</p></div>
+    </div>
+    <%- include('../partials/flash') %>
+    <div class="section-card">
+      <% if (results.length === 0) { %>
+        <div class="empty-state"><i class="fas fa-chart-bar"></i><p>No results yet. <a href="/user/dashboard">Take a quiz!</a></p></div>
+      <% } else { %>
+        <table class="data-table">
+          <thead><tr><th>Quiz</th><th>Category</th><th>Score</th><th>Percentage</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody>
+            <% results.forEach(r => { %>
+              <tr>
+                <td><strong><%= r.quizId ? r.quizId.title : 'Deleted' %></strong></td>
+                <td><span class="badge badge-blue"><%= r.quizId ? r.quizId.category : '-' %></span></td>
+                <td><%= r.score %>/<%= r.totalMarks %></td>
+                <td>
+                  <span class="score-pct <%= r.percentage>=70?'good':r.percentage>=40?'avg':'poor' %>"><%= r.percentage %>%</span>
+                </td>
+                <td><%= new Date(r.attemptDate).toLocaleDateString() %></td>
+                <td>
+                  <% if (r.quizId) { %>
+                    <a href="/quiz/<%= r.quizId._id %>/practice" class="btn btn-sm btn-blue"><i class="fas fa-redo"></i> Practice</a>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

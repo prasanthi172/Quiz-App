@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Practice - <%= quiz.title %> - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-quiz">
+  <div class="quiz-top-bar practice-bar">
+    <div class="quiz-top-title"><span class="brand-icon">🔁</span> Practice: <%= quiz.title %></div>
+    <a href="/user/practice" class="btn btn-outline btn-sm">Exit Practice</a>
+  </div>
+
+  <div class="quiz-wrapper practice-mode">
+    <div class="practice-header-info">
+      <p>Practice mode — answers are revealed as you go. No timer, no pressure!</p>
+      <% if (lastResult) { %>
+        <p>Your last score: <strong><%= lastResult.score %>/<%= lastResult.totalMarks %> (<%= lastResult.percentage %>%)</strong></p>
+      <% } %>
+    </div>
+
+    <% questions.forEach((q, i) => { %>
+      <div class="q-block practice-q" id="pq-<%= i %>">
+        <div class="q-block-header">
+          <span class="q-num">Question <%= i+1 %> of <%= questions.length %></span>
+        </div>
+        <p class="q-block-text"><%= q.questionText %></p>
+        <div class="options-list">
+          <% ['A','B','C','D'].forEach(opt => { %>
+            <label class="option-label" id="lbl-<%= i %>-<%= opt %>" onclick="revealAnswer('<%= i %>', '<%= opt %>', '<%= q.correctAnswer %>')">
+              <span class="opt-key"><%= opt %></span>
+              <span class="opt-text"><%= q.options[opt] %></span>
+            </label>
+          <% }) %>
+        </div>
+        <div class="practice-feedback" id="fb-<%= i %>" style="display:none">
+          <div class="fb-correct">✅ Correct Answer: <strong><%= q.correctAnswer %></strong> — <%= q.options[q.correctAnswer] %></div>
+          <% if (q.explanation) { %>
+            <div class="explanation"><i class="fas fa-lightbulb"></i> <%= q.explanation %></div>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+
+    <div class="quiz-submit-area">
+      <a href="/user/dashboard" class="btn btn-primary">Back to Dashboard <i class="fas fa-home"></i></a>
+    </div>
+  </div>
+
+  <script>
+    const answered = new Set();
+    function revealAnswer(idx, selected, correct) {
+      if (answered.has(idx)) return;
+      answered.add(idx);
+      const labels = document.querySelectorAll(`[id^="lbl-${idx}-"]`);
+      labels.forEach(lbl => {
+        const opt = lbl.id.split('-').pop();
+        if (opt === correct) lbl.classList.add('practice-correct');
+        else if (opt === selected && selected !== correct) lbl.classList.add('practice-wrong');
+        lbl.style.pointerEvents = 'none';
+      });
+      document.getElementById(`fb-${idx}`).style.display = 'block';
+    }
+  </script>
+</body>
+</html>

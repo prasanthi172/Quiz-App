@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>All Results - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div><h1>All Quiz Results</h1><p><%= results.length %> total attempts</p></div>
+    </div>
+    <%- include('../partials/flash') %>
+    <div class="section-card">
+      <% if (results.length === 0) { %>
+        <div class="empty-state"><i class="fas fa-chart-bar"></i><p>No results yet.</p></div>
+      <% } else { %>
+        <table class="data-table">
+          <thead><tr><th>User</th><th>Quiz</th><th>Score</th><th>Percentage</th><th>Date</th></tr></thead>
+          <tbody>
+            <% results.forEach(r => { %>
+              <tr>
+                <td><strong><%= r.userId ? r.userId.name : 'Deleted' %></strong><br><small class="text-muted"><%= r.userId ? r.userId.email : '' %></small></td>
+                <td><%= r.quizId ? r.quizId.title : 'Deleted' %></td>
+                <td><%= r.score %>/<%= r.totalMarks %></td>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar" style="width:<%= r.percentage %>%;background:<%= r.percentage>=70?'var(--success)':r.percentage>=40?'var(--warning)':'var(--danger)' %>"></div>
+                  </div>
+                  <span class="pct-label"><%= r.percentage %>%</span>
+                </td>
+                <td><%= new Date(r.attemptDate).toLocaleDateString() %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Add Question - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div><h1>Add Question</h1><p>Quiz: <%= quiz.title %></p></div>
+      <a href="/admin/quizzes/<%= quiz._id %>/questions" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    <%- include('../partials/flash') %>
+    <div class="form-card">
+      <form action="/admin/quizzes/<%= quiz._id %>/questions" method="POST" class="quiz-form">
+        <div class="form-group">
+          <label>Question Text *</label>
+          <textarea name="questionText" rows="3" placeholder="Enter the question..." required></textarea>
+        </div>
+        <div class="options-form-grid">
+          <div class="form-group">
+            <label><span class="opt-badge">A</span> Option A *</label>
+            <input type="text" name="optionA" placeholder="Option A" required>
+          </div>
+          <div class="form-group">
+            <label><span class="opt-badge">B</span> Option B *</label>
+            <input type="text" name="optionB" placeholder="Option B" required>
+          </div>
+          <div class="form-group">
+            <label><span class="opt-badge">C</span> Option C *</label>
+            <input type="text" name="optionC" placeholder="Option C" required>
+          </div>
+          <div class="form-group">
+            <label><span class="opt-badge">D</span> Option D *</label>
+            <input type="text" name="optionD" placeholder="Option D" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correct Answer *</label>
+            <select name="correctAnswer" required>
+              <option value="">Select correct answer</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Marks</label>
+            <input type="number" name="marks" value="1" min="1" max="10">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Explanation (optional)</label>
+          <textarea name="explanation" rows="2" placeholder="Why is this the correct answer?"></textarea>
+        </div>
+        <div class="form-actions">
+          <a href="/admin/quizzes/<%= quiz._id %>/questions" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-primary">Add Question <i class="fas fa-check"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

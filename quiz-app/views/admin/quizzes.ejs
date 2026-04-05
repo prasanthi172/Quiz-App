@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Manage Quizzes - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div><h1>Manage Quizzes</h1><p>Create and manage all quizzes</p></div>
+      <a href="/admin/quizzes/create" class="btn btn-primary"><i class="fas fa-plus"></i> New Quiz</a>
+    </div>
+    <%- include('../partials/flash') %>
+    <div class="section-card">
+      <% if (quizzes.length === 0) { %>
+        <div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No quizzes yet.</p></div>
+      <% } else { %>
+        <table class="data-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Difficulty</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <% quizzes.forEach(q => { %>
+              <tr>
+                <td><strong><%= q.title %></strong><br><small class="text-muted"><%= q.description ? q.description.substring(0,50)+'...' : '' %></small></td>
+                <td><span class="badge badge-blue"><%= q.category %></span></td>
+                <td><span class="badge badge-<%= q.difficulty==='Easy'?'green':q.difficulty==='Hard'?'red':'orange' %>"><%= q.difficulty %></span></td>
+                <td><%= q.duration %> min</td>
+                <td><span class="badge <%= q.isActive ? 'badge-green' : 'badge-gray' %>"><%= q.isActive ? 'Active' : 'Inactive' %></span></td>
+                <td class="actions">
+                  <a href="/admin/quizzes/<%= q._id %>/questions" class="btn btn-sm btn-blue" title="Questions"><i class="fas fa-list"></i></a>
+                  <a href="/admin/quizzes/<%= q._id %>/edit" class="btn btn-sm btn-outline" title="Edit"><i class="fas fa-edit"></i></a>
+                  <form action="/admin/quizzes/<%= q._id %>?_method=DELETE" method="POST" style="display:inline" onsubmit="return confirm('Delete this quiz?')">
+                    <button type="submit" class="btn btn-sm btn-red" title="Delete"><i class="fas fa-trash"></i></button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

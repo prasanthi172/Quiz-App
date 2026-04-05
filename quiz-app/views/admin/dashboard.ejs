@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Admin Dashboard - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage quizzes, questions, and users</p>
+      </div>
+      <a href="/admin/quizzes/create" class="btn btn-primary"><i class="fas fa-plus"></i> New Quiz</a>
+    </div>
+    <%- include('../partials/flash') %>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-blue">
+        <div class="stat-icon"><i class="fas fa-list-alt"></i></div>
+        <div class="stat-info"><h3><%= quizCount %></h3><p>Total Quizzes</p></div>
+      </div>
+      <div class="stat-card stat-green">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-info"><h3><%= userCount %></h3><p>Registered Users</p></div>
+      </div>
+      <div class="stat-card stat-orange">
+        <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="stat-info"><h3><%= resultCount %></h3><p>Total Attempts</p></div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-header">
+        <h2>Recent Quizzes</h2>
+        <a href="/admin/quizzes" class="btn btn-outline btn-sm">View All</a>
+      </div>
+      <% if (quizzes.length === 0) { %>
+        <div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No quizzes yet. Create your first!</p></div>
+      <% } else { %>
+        <table class="data-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Difficulty</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <% quizzes.forEach(q => { %>
+              <tr>
+                <td><strong><%= q.title %></strong></td>
+                <td><span class="badge badge-blue"><%= q.category %></span></td>
+                <td><span class="badge badge-<%= q.difficulty === 'Easy' ? 'green' : q.difficulty === 'Hard' ? 'red' : 'orange' %>"><%= q.difficulty %></span></td>
+                <td><span class="badge <%= q.isActive ? 'badge-green' : 'badge-gray' %>"><%= q.isActive ? 'Active' : 'Inactive' %></span></td>
+                <td class="actions">
+                  <a href="/admin/quizzes/<%= q._id %>/questions" class="btn btn-sm btn-blue"><i class="fas fa-question"></i></a>
+                  <a href="/admin/quizzes/<%= q._id %>/edit" class="btn btn-sm btn-outline"><i class="fas fa-edit"></i></a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

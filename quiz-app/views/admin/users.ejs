@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Users - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div><h1>Registered Users</h1><p><%= users.length %> total users</p></div>
+      <a href="/admin/results" class="btn btn-outline"><i class="fas fa-chart-bar"></i> View Results</a>
+    </div>
+    <%- include('../partials/flash') %>
+    <div class="section-card">
+      <% if (users.length === 0) { %>
+        <div class="empty-state"><i class="fas fa-users"></i><p>No users registered yet.</p></div>
+      <% } else { %>
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Role</th></tr></thead>
+          <tbody>
+            <% users.forEach(u => { %>
+              <tr>
+                <td><i class="fas fa-user-circle" style="color:var(--accent)"></i> <strong><%= u.name %></strong></td>
+                <td><%= u.email %></td>
+                <td><%= new Date(u.createdAt).toLocaleDateString() %></td>
+                <td><span class="badge badge-blue"><%= u.role %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

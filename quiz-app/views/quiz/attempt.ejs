@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title><%= quiz.title %> - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-quiz">
+  <div class="quiz-top-bar">
+    <div class="quiz-top-title"><span class="brand-icon">⚡</span> <%= quiz.title %></div>
+    <div class="quiz-timer-wrap">
+      <i class="fas fa-clock"></i>
+      <span id="timer" class="quiz-timer">--:--</span>
+    </div>
+    <div class="quiz-progress-info"><span id="answered">0</span>/<%= questions.length %> answered</div>
+  </div>
+
+  <div class="quiz-wrapper">
+    <form action="/quiz/<%= quiz._id %>/submit" method="POST" id="quizForm">
+      <input type="hidden" name="timeTaken" id="timeTaken" value="0">
+
+      <div class="questions-list">
+        <% questions.forEach((q, i) => { %>
+          <div class="q-block" id="qblock-<%= i %>">
+            <div class="q-block-header">
+              <span class="q-num">Question <%= i+1 %> of <%= questions.length %></span>
+              <span class="q-pts"><%= q.marks %> pt(s)</span>
+            </div>
+            <p class="q-block-text"><%= q.questionText %></p>
+            <div class="options-list">
+              <% ['A','B','C','D'].forEach(opt => { %>
+                <label class="option-label" for="<%= q._id %>-<%= opt %>">
+                  <input type="radio" name="<%= q._id %>" id="<%= q._id %>-<%= opt %>" value="<%= opt %>" onchange="updateCount()">
+                  <span class="opt-key"><%= opt %></span>
+                  <span class="opt-text"><%= q.options[opt] %></span>
+                </label>
+              <% }) %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="quiz-submit-area">
+        <button type="button" class="btn btn-outline" onclick="if(confirm('Submit quiz?')) document.getElementById('quizForm').submit()">
+          Submit Quiz <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const duration = <%= quiz.duration %> * 60;
+    let timeLeft = duration;
+    let startTime = Date.now();
+
+    function updateCount() {
+      const answered = document.querySelectorAll('input[type=radio]:checked').length;
+      document.getElementById('answered').textContent = answered;
+    }
+
+    function updateTimer() {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      timeLeft = Math.max(0, duration - elapsed);
+      document.getElementById('timeTaken').value = elapsed;
+      const m = Math.floor(timeLeft / 60).toString().padStart(2,'0');
+      const s = (timeLeft % 60).toString().padStart(2,'0');
+      const timerEl = document.getElementById('timer');
+      timerEl.textContent = m + ':' + s;
+      if (timeLeft <= 60) timerEl.classList.add('danger');
+      if (timeLeft <= 0) { document.getElementById('quizForm').submit(); return; }
+      setTimeout(updateTimer, 1000);
+    }
+    updateTimer();
+  </script>
+</body>
+</html>

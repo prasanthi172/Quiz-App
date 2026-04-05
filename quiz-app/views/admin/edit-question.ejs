@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Edit Question - QuizMaster</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="page-dashboard">
+  <%- include('../partials/navbar') %>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <div><h1>Edit Question</h1></div>
+      <a href="/admin/quizzes/<%= question.quizId._id %>/questions" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    <%- include('../partials/flash') %>
+    <div class="form-card">
+      <form action="/admin/questions/<%= question._id %>?_method=PUT" method="POST" class="quiz-form">
+        <div class="form-group">
+          <label>Question Text *</label>
+          <textarea name="questionText" rows="3" required><%= question.questionText %></textarea>
+        </div>
+        <div class="options-form-grid">
+          <div class="form-group">
+            <label><span class="opt-badge">A</span> Option A</label>
+            <input type="text" name="optionA" value="<%= question.options.A %>" required>
+          </div>
+          <div class="form-group">
+            <label><span class="opt-badge">B</span> Option B</label>
+            <input type="text" name="optionB" value="<%= question.options.B %>" required>
+          </div>
+          <div class="form-group">
+            <label><span class="opt-badge">C</span> Option C</label>
+            <input type="text" name="optionC" value="<%= question.options.C %>" required>
+          </div>
+          <div class="form-group">
+            <label><span class="opt-badge">D</span> Option D</label>
+            <input type="text" name="optionD" value="<%= question.options.D %>" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correct Answer *</label>
+            <select name="correctAnswer" required>
+              <% ['A','B','C','D'].forEach(o => { %>
+                <option value="<%= o %>" <%= question.correctAnswer===o?'selected':'' %>><%= o %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Marks</label>
+            <input type="number" name="marks" value="<%= question.marks %>" min="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Explanation</label>
+          <textarea name="explanation" rows="2"><%= question.explanation || '' %></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Changes <i class="fas fa-check"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
